@@ -14,7 +14,7 @@ const getAllUsersFromDB = async () => {
 };
 
 const getSingleUserFromDB = async (id: string) => {
-    const result = await UserModel.findOne({ id });
+    const result = await UserModel.findById(id);
     if (!result) {
         throw new AppError(httpStatus.NOT_FOUND, 'User not found');
     }

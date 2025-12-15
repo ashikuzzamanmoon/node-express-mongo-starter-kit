@@ -4,33 +4,29 @@ import validator from 'validator';
 import bcrypt from 'bcrypt'
 import config from '../../config';
 
-const userSchema = new Schema<TUser>({
-    id: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    name: {
-        type: String,
-        required: [true, "Name is required"],
-        trim: true,
-        maxLength: [20, "Name can not be more than 20 characters"],
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true,
-        validate: {
-            validator: (value: string) => validator.isEmail(value),
-            message: '{VALUE} is not a valid email type'
+const userSchema = new Schema<TUser>(
+    {
+        name: {
+            type: String,
+            required: [true, "Name is required"],
+            trim: true,
+            maxLength: [20, "Name can not be more than 20 characters"],
+        },
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            validate: {
+                validator: (value: string) => validator.isEmail(value),
+                message: '{VALUE} is not a valid email type'
+            }
+        },
+        password: {
+            type: String,
+            required: true,
+            select: 0
         }
     },
-    password: {
-        type: String,
-        required: true,
-        select: 0
-    }
-},
     {
         timestamps: true
     }
